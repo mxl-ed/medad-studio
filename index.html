@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#101018" />
-  <meta name="description" content="Medad Studio — مساحة هادئة ومنظمة لإدارة الواجبات الجامعية والتسليمات." />
+  <meta name="description" content="Medad Studio — A calm, organized workspace for university assignments and submissions." />
   <meta name="application-name" content="Medad Studio" />
   <meta name="color-scheme" content="light" />
   <link rel="icon" type="image/svg+xml" href="assets/medad-mark.svg" />
   <link rel="apple-touch-icon" href="assets/medad-mark.svg" />
-  <title>Medad Studio — مِداد</title>
+  <title>Medad Studio</title>
   <style>
     :root {
       color-scheme: light;
@@ -32,7 +32,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       line-height: 1.7;
     }
     button, input, textarea, select { font: inherit; }
@@ -64,7 +64,7 @@
     .side-label { color: var(--muted); font-size: 11px; font-weight: bold; margin: 5px 12px 14px; }
     .nav-item {
       width: 100%; border: 0; background: transparent; color: #68738a;
-      padding: 12px 14px; border-radius: 12px; text-align: right;
+      padding: 12px 14px; border-radius: 12px; text-align: left;
       display: flex; align-items: center; gap: 12px; margin-bottom: 5px;
       transition: .2s;
     }
@@ -84,8 +84,8 @@
     h2 { font-size: 18px; margin: 0; }
     .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 17px; }
     .search-wrap { flex: 1; position: relative; }
-    .search-wrap span { position: absolute; right: 14px; top: 9px; color: #9aa3b5; }
-    .search-wrap input { width: 100%; padding: 11px 40px 11px 12px; }
+    .search-wrap span { position: absolute; left: 14px; top: 9px; color: #9aa3b5; }
+    .search-wrap input { width: 100%; padding: 11px 12px 11px 40px; }
     input, textarea, select { border: 1px solid var(--line); background: white; border-radius: 11px; padding: 10px 12px; outline: none; color: var(--text); }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(101,88,232,.1); }
     .toolbar select { min-width: 145px; }
@@ -130,7 +130,9 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .footer { color: #9aa3b5; text-align: center; font-size: 11px; margin-top: 35px; }
     /* Medad Studio identity — calm surfaces, precise hierarchy, subtle motion. */
-    html { scroll-behavior: smooth; }
+    html, body { direction: ltr; scroll-behavior: smooth; }
+    .nav-item { text-align: left; }
+    .search-wrap span { left: 14px; right: auto; }
     body {
       background: radial-gradient(900px 420px at 12% -12%, rgba(122,104,255,.11), transparent 65%),
                   radial-gradient(700px 380px at 100% 5%, rgba(95,125,255,.07), transparent 68%), var(--bg);
@@ -218,76 +220,76 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark" aria-hidden="true">م</div><span class="brand-word"><span>مِداد</span><small>MEDAD STUDIO</small></span></div>
-      <div class="top-actions"><span class="user-chip">بوابة الطالب</span><div class="avatar">ط</div></div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">M</div><span class="brand-word"><span>Medad</span><small>STUDIO</small></span></div>
+      <div class="top-actions"><span class="user-chip">Student Workspace</span><div class="avatar">S</div></div>
     </header>
 
     <div class="layout">
       <aside>
         <div style="width:100%">
-          <div class="side-label">القائمة الرئيسية</div>
-          <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span>كل الواجبات</button>
-          <button class="nav-item" data-view="pending"><span class="nav-icon">◷</span>بانتظار التسليم</button>
-          <button class="nav-item" data-view="submitted"><span class="nav-icon">✓</span>تم تسليمها</button>
-          <button class="nav-item" id="show-help"><span class="nav-icon">ⓘ</span>حول المنصة</button>
+          <div class="side-label">MAIN MENU</div>
+          <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span>All Assignments</button>
+          <button class="nav-item" data-view="pending"><span class="nav-icon">◷</span>Pending</button>
+          <button class="nav-item" data-view="submitted"><span class="nav-icon">✓</span>Submitted</button>
+          <button class="nav-item" id="show-help"><span class="nav-icon">ⓘ</span>About Medad</button>
         </div>
       </aside>
 
       <main>
         <section class="welcome">
-          <div><h1>مرحباً بك 👋</h1><p class="subtitle">تابع واجباتك الجامعية وسلّم ملفاتك من مكان واحد.</p></div>
+          <div><h1>Welcome back 👋</h1><p class="subtitle">Manage your university assignments and submissions in one place.</p></div>
           <div class="date-pill" id="today-date">—</div>
         </section>
 
         <section class="stats">
-          <div class="stat-card"><div class="stat-top"><span>إجمالي الواجبات</span><span class="stat-icon">▤</span></div><div class="stat-number" id="total-count">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span>بانتظار التسليم</span><span class="stat-icon">◷</span></div><div class="stat-number" id="pending-count">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span>تم تسليمها</span><span class="stat-icon">✓</span></div><div class="stat-number" id="submitted-count">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span>Total Assignments</span><span class="stat-icon">▤</span></div><div class="stat-number" id="total-count">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon">◷</span></div><div class="stat-number" id="pending-count">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span>Submitted</span><span class="stat-icon">✓</span></div><div class="stat-number" id="submitted-count">0</div></div>
         </section>
 
-        <div class="section-head"><h2 id="list-heading">الواجبات الحالية</h2><button class="btn btn-primary" id="add-assignment">＋ إضافة واجب تجريبي</button></div>
+        <div class="section-head"><h2 id="list-heading">Current Assignments</h2><button class="btn btn-primary" id="add-assignment">＋ Add Sample Assignment</button></div>
         <div class="toolbar">
-          <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="ابحث عن واجب أو مادة..." /></div>
-          <select id="subject-filter"><option value="all">كل المواد</option></select>
-          <select id="sort-filter"><option value="date">الأقرب موعداً</option><option value="name">حسب الاسم</option></select>
+          <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Search assignments or subjects..." /></div>
+          <select id="subject-filter"><option value="all">All Subjects</option></select>
+          <select id="sort-filter"><option value="date">Due Date</option><option value="name">Name</option></select>
         </div>
         <section class="assignment-list" id="assignment-list"></section>
-        <div class="notice">💡 تذكير: تأكد من رفع الملف الصحيح قبل موعد التسليم، واحتفظ بنسخة احتياطية من واجباتك.</div>
-        <div class="footer"><strong>Medad Studio</strong> · مِداد — مساحة أكاديمية أكثر هدوءاً وتنظيماً © <span id="year"></span></div>
+        <div class="notice">💡 Reminder: Upload the correct file before the deadline and keep an independent backup.</div>
+        <div class="footer"><strong>Medad Studio</strong> · A calmer, more organized academic workspace © <span id="year"></span></div>
       </main>
     </div>
   </div>
 
   <div class="overlay" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
     <div class="modal">
-      <div class="modal-head"><h2 id="submit-title">تسليم الواجب</h2><button class="close" data-close="submit-modal">×</button></div>
+      <div class="modal-head"><h2 id="submit-title">Submit Assignment</h2><button class="close" data-close="submit-modal">×</button></div>
       <p class="subtitle" id="submit-assignment-name"></p>
       <form id="submit-form">
         <input type="hidden" id="submit-assignment-id" />
-        <div class="form-group"><label for="student-name">اسم الطالب</label><input id="student-name" required placeholder="اكتب اسمك" /></div>
-        <div class="form-group"><label>ملف الواجب</label><label class="file-drop" for="submission-file"><div style="font-size:27px">☁</div><strong>اضغط لاختيار الملف</strong><div class="file-name" id="submission-file-name">PDF أو DOCX أو ZIP وغيرها</div><input id="submission-file" type="file" required /></label></div>
-        <div class="form-group"><label for="submission-note">ملاحظات (اختياري)</label><textarea id="submission-note" placeholder="أي ملاحظات تريد إضافتها..."></textarea></div>
-        <div class="modal-footer"><button class="btn btn-primary" type="submit">تأكيد التسليم</button><button class="btn btn-light" type="button" data-close="submit-modal">إلغاء</button></div>
+        <div class="form-group"><label for="student-name">Student Name</label><input id="student-name" required placeholder="Enter your name" /></div>
+        <div class="form-group"><label>Assignment File</label><label class="file-drop" for="submission-file"><div style="font-size:27px">☁</div><strong>Click to choose a file</strong><div class="file-name" id="submission-file-name">PDF, DOCX, ZIP, and other formats</div><input id="submission-file" type="file" required /></label></div>
+        <div class="form-group"><label for="submission-note">Notes (optional)</label><textarea id="submission-note" placeholder="Add any notes..."></textarea></div>
+        <div class="modal-footer"><button class="btn btn-primary" type="submit">Submit Assignment</button><button class="btn btn-light" type="button" data-close="submit-modal">Cancel</button></div>
       </form>
     </div>
   </div>
 
   <div class="overlay" id="details-modal" role="dialog" aria-modal="true">
     <div class="modal">
-      <div class="modal-head"><h2>تفاصيل التسليم</h2><button class="close" data-close="details-modal">×</button></div>
+      <div class="modal-head"><h2>Submission Details</h2><button class="close" data-close="details-modal">×</button></div>
       <div id="details-content"></div>
-      <div class="modal-footer"><button class="btn btn-light" data-close="details-modal">إغلاق</button></div>
+      <div class="modal-footer"><button class="btn btn-light" data-close="details-modal">Close</button></div>
     </div>
   </div>
   <div class="toast" id="toast"></div>
 
   <script>
-    // بيانات أولية للعرض — يمكنك تعديلها أو استبدالها ببيانات جامعتك.
+    // Sample assignments — replace these with your own coursework.
     const initialAssignments = [
-      { id: 1, title: 'بحث عن أمن الشبكات', subject: 'Cybersecurity', description: 'إعداد تقرير مختصر عن أشهر تهديدات الشبكات وطرق الحماية منها.', due: '2026-12-08', status: 'open' },
-      { id: 2, title: 'برمجة تطبيق باستخدام Java', subject: 'Java Programming', description: 'إنشاء برنامج بسيط يطبق مفاهيم البرمجة كائنية التوجه.', due: '2026-12-04', status: 'open' },
-      { id: 3, title: 'Computer Networks — Worksheet 2', subject: 'Computer Networks', description: 'حل الأسئلة المتعلقة ببروتوكولات TCP/IP وطبقات OSI.', due: '2026-12-02', status: 'open' },
-      { id: 4, title: 'تقرير تنظيم الحاسوب', subject: 'COA', description: 'شرح آلية عمل الذاكرة المخبئية مع أمثلة توضيحية.', due: '2026-12-12', status: 'open' }
+      { id: 1, title: 'Network Security Research', subject: 'Cybersecurity', description: 'Write a short report on common network threats and protection methods.', due: '2026-12-08', status: 'open' },
+      { id: 2, title: 'Build an Application with Java', subject: 'Java Programming', description: 'Create a simple program demonstrating object-oriented programming concepts.', due: '2026-12-04', status: 'open' },
+      { id: 3, title: 'Computer Networks — Worksheet 2', subject: 'Computer Networks', description: 'Complete questions about TCP/IP protocols and the OSI layers.', due: '2026-12-02', status: 'open' },
+      { id: 4, title: 'Computer Organization Report', subject: 'COA', description: 'Explain how cache memory works, with examples.', due: '2026-12-12', status: 'open' }
     ];
 
     const DB_NAME = 'medad_assignment_portal';
@@ -363,15 +365,15 @@
     }
 
     function formatDate(dateString) {
-      return new Date(dateString + 'T00:00:00').toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' });
+      return new Date(dateString + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     function statusFor(assignment, submission) {
-      if (submission) return { text: 'تم التسليم', className: 'status-done' };
+      if (submission) return { text: 'Submitted', className: 'status-done' };
       const remaining = daysUntil(assignment.due);
-      if (remaining < 0) return { text: 'انتهى الموعد', className: 'status-soon' };
-      if (remaining <= 2) return { text: 'موعد قريب', className: 'status-soon' };
-      return { text: 'متاح للتسليم', className: 'status-open' };
+      if (remaining < 0) return { text: 'Overdue', className: 'status-soon' };
+      if (remaining <= 2) return { text: 'Due Soon', className: 'status-soon' };
+      return { text: 'Open', className: 'status-open' };
     }
 
     async function render() {
@@ -394,20 +396,20 @@
       if ($('#sort-filter').value === 'name') visible.sort((a, b) => a.title.localeCompare(b.title));
       else visible.sort((a, b) => new Date(a.due) - new Date(b.due));
 
-      $('#list-heading').textContent = currentView === 'submitted' ? 'الواجبات التي تم تسليمها' : currentView === 'pending' ? 'الواجبات بانتظار التسليم' : 'الواجبات الحالية';
+      $('#list-heading').textContent = currentView === 'submitted' ? 'Submitted Assignments' : currentView === 'pending' ? 'Pending Assignments' : 'Current Assignments';
       const container = $('#assignment-list');
       if (!visible.length) {
-        container.innerHTML = '<div class="empty"><strong>لا توجد نتائج هنا</strong><span>جرّب تغيير البحث أو اختر تصنيفاً آخر.</span></div>';
+        container.innerHTML = '<div class="empty"><strong>No results found</strong><span>Try changing your search or selecting a different filter.</span></div>';
         return;
       }
       container.innerHTML = visible.map(item => {
         const submission = submissions.find(entry => entry.assignmentId === item.id);
         const status = statusFor(item, submission);
         const remaining = daysUntil(item.due);
-        const dueText = remaining < 0 ? 'متأخر ' + Math.abs(remaining) + ' يوم' : remaining === 0 ? 'آخر موعد اليوم' : 'متبقي ' + remaining + ' يوم';
+        const dueText = remaining < 0 ? 'Overdue by ' + Math.abs(remaining) + ' days' : remaining === 0 ? 'Due today' : 'Due in ' + remaining + ' days';
         const action = submission
-          ? `<button class="btn btn-light btn-small" onclick="showSubmission(${item.id})">عرض التسليم</button>`
-          : `<button class="btn btn-primary btn-small" onclick="openSubmit(${item.id})" ${remaining < 0 ? 'disabled title="انتهى موعد التسليم"' : ''}>رفع الواجب</button>`;
+          ? `<button class="btn btn-light btn-small" onclick="showSubmission(${item.id})">View Submission</button>`
+          : `<button class="btn btn-primary btn-small" onclick="openSubmit(${item.id})" ${remaining < 0 ? 'disabled title="The submission deadline has passed"' : ''}>Submit Work</button>`;
         return `<article class="assignment">
           <div><div class="assignment-title">${escapeHTML(item.title)}</div>
           <div class="assignment-desc">${escapeHTML(item.description)}</div>
@@ -421,7 +423,7 @@
       const select = $('#subject-filter');
       const current = select.value;
       const subjects = [...new Set(assignments.map(item => item.subject))].sort();
-      select.innerHTML = '<option value="all">كل المواد</option>' + subjects.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
+      select.innerHTML = '<option value="all">All Subjects</option>' + subjects.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
       select.value = subjects.includes(current) ? current : 'all';
     }
 
@@ -434,25 +436,25 @@
       $('#submit-assignment-id').value = id;
       $('#submit-assignment-name').textContent = assignment.title;
       $('#submit-form').reset();
-      $('#submission-file-name').textContent = 'PDF أو DOCX أو ZIP وغيرها';
+      $('#submission-file-name').textContent = 'PDF, DOCX, ZIP, and other formats';
       openModal('submit-modal');
     }
 
     async function showSubmission(id) {
       const record = await getSubmission(id);
       if (!record) return;
-      $('#details-content').innerHTML = `<p><b>اسم الطالب:</b> ${escapeHTML(record.studentName)}</p>
-        <p><b>اسم الملف:</b> ${escapeHTML(record.fileName)}</p>
-        <p><b>تاريخ التسليم:</b> ${new Date(record.submittedAt).toLocaleString('ar')}</p>
-        <p><b>ملاحظات:</b> ${escapeHTML(record.note || 'لا توجد')}</p>
-        <div class="modal-footer"><button class="btn btn-primary" id="download-submission">تنزيل الملف</button><button class="btn btn-danger" id="delete-submission">حذف التسليم</button></div>`;
+      $('#details-content').innerHTML = `<p><b>Student name:</b> ${escapeHTML(record.studentName)}</p>
+        <p><b>File name:</b> ${escapeHTML(record.fileName)}</p>
+        <p><b>Submitted:</b> ${new Date(record.submittedAt).toLocaleString('en-US')}</p>
+        <p><b>Notes:</b> ${escapeHTML(record.note || 'None')}</p>
+        <div class="modal-footer"><button class="btn btn-primary" id="download-submission">Download File</button><button class="btn btn-danger" id="delete-submission">Delete Submission</button></div>`;
       openModal('details-modal');
       $('#download-submission').onclick = () => downloadRecord(record);
       $('#delete-submission').onclick = async () => {
-        if (!confirm('هل تريد حذف هذا التسليم؟')) return;
+        if (!confirm('Are you sure you want to delete this submission?')) return;
         await removeSubmission(id);
         closeModal('details-modal');
-        toast('تم حذف التسليم');
+        toast('Submission deleted');
         render();
       };
     }
@@ -479,8 +481,8 @@
     $('#submit-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const file = $('#submission-file').files[0];
-      if (!file) return toast('اختر ملفاً أولاً');
-      if (file.size > 20 * 1024 * 1024) return toast('حجم الملف أكبر من 20 ميجابايت');
+      if (!file) return toast('Please choose a file first');
+      if (file.size > 20 * 1024 * 1024) return toast('File size exceeds 20 MB');
       const record = {
         assignmentId: Number($('#submit-assignment-id').value),
         studentName: $('#student-name').value.trim(),
@@ -492,17 +494,17 @@
       try {
         await storeSubmission(record);
         closeModal('submit-modal');
-        toast('تم حفظ التسليم على هذا الجهاز بنجاح');
+        toast('Submission saved on this device');
         render();
       } catch (error) {
         console.error(error);
-        toast('تعذر حفظ الملف. جرّب ملفاً أصغر.');
+        toast('Could not save the file. Try a smaller file.');
       }
     });
 
     $('#submission-file').addEventListener('change', (event) => {
       const file = event.target.files[0];
-      $('#submission-file-name').textContent = file ? `${file.name} — ${(file.size / 1024 / 1024).toFixed(2)} MB` : 'PDF أو DOCX أو ZIP وغيرها';
+      $('#submission-file-name').textContent = file ? `${file.name} — ${(file.size / 1024 / 1024).toFixed(2)} MB` : 'PDF, DOCX, ZIP, and other formats';
     });
 
     $('#search-input').addEventListener('input', render);
@@ -526,23 +528,23 @@
     });
 
     $('#add-assignment').addEventListener('click', () => {
-      const title = prompt('عنوان الواجب الجديد:');
+      const title = prompt('New assignment title:');
       if (!title || !title.trim()) return;
-      const subject = prompt('اسم المادة:') || 'عام';
-      const due = prompt('موعد التسليم بصيغة YYYY-MM-DD:', '2026-12-15');
-      if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due) || Number.isNaN(new Date(due).getTime())) return toast('صيغة التاريخ غير صحيحة');
-      assignments.push({ id: Date.now(), title: title.trim(), subject: subject.trim(), description: 'واجب جديد — أضف تفاصيله عند الحاجة.', due, status: 'open' });
+      const subject = prompt('Subject name:') || 'General';
+      const due = prompt('Due date (YYYY-MM-DD):', '2026-12-15');
+      if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due) || Number.isNaN(new Date(due).getTime())) return toast('Invalid date format');
+      assignments.push({ id: Date.now(), title: title.trim(), subject: subject.trim(), description: 'New assignment — add details when needed.', due, status: 'open' });
       saveAssignments();
       currentView = 'all';
       document.querySelectorAll('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === 'all'));
-      toast('تمت إضافة الواجب');
+      toast('Assignment added');
       render();
     });
 
-    $('#show-help').addEventListener('click', () => alert('Medad Studio — مِداد. مساحة لإدارة الواجبات الجامعية. تُحفظ قائمة الواجبات محلياً في LocalStorage والملفات المسلّمة في IndexedDB داخل المتصفح الحالي فقط. لا تُرسل الملفات إلى المدرّس أو إلى الإنترنت.'));
+    $('#show-help').addEventListener('click', () => alert('Medad Studio is a personal assignment organizer. Assignment details are stored in LocalStorage and submitted files are stored in IndexedDB in this browser only. Files are not sent to instructors or uploaded to a server.'));
 
     async function init() {
-      $('#today-date').textContent = new Date().toLocaleDateString('ar', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      $('#today-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
       $('#year').textContent = new Date().getFullYear();
       try {
         db = await openDatabase();
@@ -550,7 +552,7 @@
         await render();
       } catch (error) {
         console.error(error);
-        $('#assignment-list').innerHTML = '<div class="empty"><strong>المتصفح لا يدعم التخزين المطلوب</strong><span>افتح الصفحة باستخدام متصفح حديث مثل Chrome أو Edge.</span></div>';
+        $('#assignment-list').innerHTML = '<div class="empty"><strong>Your browser does not support the required storage.</strong><span>Please open this page in a modern browser such as Chrome or Edge.</span></div>';
       }
     }
     init();
