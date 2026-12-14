@@ -350,7 +350,19 @@
     function loadAssignments() {
       const saved = localStorage.getItem('medad_assignments');
       assignments = saved ? JSON.parse(saved) : initialAssignments;
-      if (!saved) saveAssignments();
+
+      // Migrate the original Arabic demo assignments saved by older versions.
+      const englishDemoById = new Map(initialAssignments.map(item => [item.id, item]));
+      const containsArabic = value => /[\\u0600-\\u06FF]/.test(String(value ?? ''));
+      assignments = assignments.map(item => {
+        const demo = englishDemoById.get(item.id);
+        if (!demo) return item;
+        const hasArabicContent = containsArabic(item.title) || containsArabic(item.subject) || containsArabic(item.description);
+        if (!hasArabicContent) return item;
+        return { ...item, title: demo.title, subject: demo.subject, description: demo.description };
+      });
+
+      saveAssignments();
     }
 
     function saveAssignments() {
