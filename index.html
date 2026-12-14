@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101827" />
-  <meta name="description" content="منصة جامعية بسيطة لإدارة الواجبات ورفع التسليمات" />
-  <title>مِداد | نظام رفع الواجبات</title>
+  <meta name="theme-color" content="#101018" />
+  <meta name="description" content="Medad Studio — مساحة هادئة ومنظمة لإدارة الواجبات الجامعية والتسليمات." />
+  <meta name="application-name" content="Medad Studio" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="assets/medad-mark.svg" />
+  <link rel="apple-touch-icon" href="assets/medad-mark.svg" />
+  <title>Medad Studio — مِداد</title>
   <style>
     :root {
-      --bg: #f3f6fb;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #172033;
-      --muted: #778198;
-      --line: #e6eaf1;
-      --primary: #6558e8;
-      --primary-dark: #5145cb;
-      --green: #159b72;
-      --orange: #d98b24;
-      --red: #d84d62;
-      --shadow: 0 12px 35px rgba(24, 35, 65, .07);
-      --radius: 18px;
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --surface: rgba(255,255,255,.88);
+      --surface-2: #fbfbfd;
+      --text: #17171b;
+      --muted: #77777f;
+      --line: rgba(25,25,35,.09);
+      --primary: #6d5dfc;
+      --primary-dark: #5545e8;
+      --green: #178a68;
+      --orange: #bb791d;
+      --red: #c74658;
+      --shadow: 0 18px 55px rgba(28,25,55,.065);
+      --radius: 22px;
     }
     * { box-sizing: border-box; }
     body {
@@ -124,6 +129,65 @@
     .toast { position: fixed; bottom: 22px; left: 22px; background: #172033; color: white; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); z-index: 50; opacity: 0; transform: translateY(15px); transition: .25s; pointer-events: none; font-size: 13px; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .footer { color: #9aa3b5; text-align: center; font-size: 11px; margin-top: 35px; }
+    /* Medad Studio identity — calm surfaces, precise hierarchy, subtle motion. */
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(900px 420px at 12% -12%, rgba(122,104,255,.11), transparent 65%),
+                  radial-gradient(700px 380px at 100% 5%, rgba(95,125,255,.07), transparent 68%), var(--bg);
+      letter-spacing: -.012em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    ::selection { background: rgba(109,93,252,.18); color: var(--text); }
+    .topbar { height:78px; background:rgba(15,16,27,.88); border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:saturate(160%) blur(22px); -webkit-backdrop-filter:saturate(160%) blur(22px);
+      box-shadow:0 8px 40px rgba(7,8,18,.13); }
+    .brand { gap:13px; font-size:20px; letter-spacing:-.035em; }
+    .brand-mark { width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#9184ff 0%,#6655ef 52%,#5142c9 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(109,93,252,.32);font-size:21px; }
+    .brand-word { display:flex;flex-direction:column;line-height:1.12;gap:4px; }
+    .brand-word small { font-size:9px;color:#aeb0c4;font-weight:600;letter-spacing:.18em;text-transform:uppercase; }
+    .user-chip { color:#c9c9d6; }
+    .avatar { background:linear-gradient(145deg,#35364f,#24253a);border:1px solid rgba(255,255,255,.1); }
+    .layout { max-width:1540px; }
+    aside { padding-top:34px; }
+    .side-label { letter-spacing:.08em; }
+    .nav-item { border:1px solid transparent;transition:background .24s ease,color .24s ease,transform .24s ease,border-color .24s ease; }
+    .nav-item:hover { transform:translateX(-2px);background:rgba(109,93,252,.075); }
+    .nav-item.active { background:linear-gradient(100deg,rgba(109,93,252,.13),rgba(109,93,252,.055));border-color:rgba(109,93,252,.12); }
+    main { padding-top:42px; }
+    .welcome { align-items:center;margin-bottom:32px; }
+    h1 { font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-.045em; }
+    .date-pill { border-color:var(--line);box-shadow:0 5px 22px rgba(30,30,55,.035); }
+    .stats { gap:18px;margin-bottom:34px; }
+    .stat-card { border-radius:22px;box-shadow:var(--shadow);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;background:var(--surface);backdrop-filter:blur(14px); }
+    .stat-card:hover { transform:translateY(-3px);box-shadow:0 22px 60px rgba(28,25,55,.09);border-color:rgba(109,93,252,.18); }
+    .stat-number { letter-spacing:-.055em; }
+    .stat-icon { background:rgba(109,93,252,.1);color:var(--primary); }
+    .section-head { margin-top:34px; }
+    h2 { font-size:19px;letter-spacing:-.025em; }
+    input,textarea,select { border-color:var(--line);border-radius:13px;transition:border-color .2s,box-shadow .2s,background .2s; }
+    input:focus,textarea:focus,select:focus { border-color:rgba(109,93,252,.55);box-shadow:0 0 0 4px rgba(109,93,252,.11); }
+    .btn { border-radius:13px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease; }
+    .btn-primary { background:linear-gradient(135deg,#7c6eff,#6252eb);box-shadow:0 8px 18px rgba(109,93,252,.19); }
+    .btn-primary:hover { background:linear-gradient(135deg,#6e5ff3,#5444dc);box-shadow:0 11px 24px rgba(109,93,252,.25);transform:translateY(-2px); }
+    .btn:focus-visible,.nav-item:focus-visible,.close:focus-visible { outline:3px solid rgba(109,93,252,.45);outline-offset:3px; }
+    .assignment { border-radius:20px;box-shadow:0 7px 26px rgba(28,25,55,.035);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease; }
+    .assignment:hover { transform:translateY(-2px);box-shadow:0 16px 38px rgba(28,25,55,.075);border-color:rgba(109,93,252,.16); }
+    .assignment-title { letter-spacing:-.018em; }
+    .empty { border-radius:20px; }
+    .notice { border:1px solid rgba(109,93,252,.1);background:linear-gradient(110deg,rgba(109,93,252,.085),rgba(109,93,252,.035));border-radius:16px; }
+    .overlay { backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px); }
+    .modal { border:1px solid rgba(255,255,255,.7);border-radius:25px;box-shadow:0 30px 100px rgba(8,9,22,.25);animation:modal-enter .24s cubic-bezier(.2,.8,.2,1); }
+    @keyframes modal-enter { from { opacity:0;transform:translateY(12px) scale(.985); } to { opacity:1;transform:translateY(0) scale(1); } }
+    .file-drop { transition:border-color .2s,background .2s,transform .2s; }
+    .file-drop:hover { border-color:var(--primary);background:#f2f0ff;transform:translateY(-1px); }
+    .toast { border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 45px rgba(7,8,18,.22); }
+    .footer { color:#9595a2;letter-spacing:.02em; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important; }
+    }
+    @media (max-width:850px) { aside { background:rgba(245,245,247,.82);backdrop-filter:blur(16px); } }
+    @media (max-width:580px) { .topbar { height:70px; } main { padding-top:28px; } .stats { gap:9px; } .stat-card { border-radius:17px; } }
+
     @media (max-width: 850px) {
       .layout { grid-template-columns: 1fr; }
       aside { min-height: auto; padding: 12px 5%; display: flex; gap: 7px; overflow-x: auto; }
@@ -154,7 +218,7 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark">م</div><span>مِداد</span></div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true">م</div><span class="brand-word"><span>مِداد</span><small>MEDAD STUDIO</small></span></div>
       <div class="top-actions"><span class="user-chip">بوابة الطالب</span><div class="avatar">ط</div></div>
     </header>
 
@@ -189,7 +253,7 @@
         </div>
         <section class="assignment-list" id="assignment-list"></section>
         <div class="notice">💡 تذكير: تأكد من رفع الملف الصحيح قبل موعد التسليم، واحتفظ بنسخة احتياطية من واجباتك.</div>
-        <div class="footer">مِداد — نظام تجريبي لإدارة الواجبات © <span id="year"></span></div>
+        <div class="footer"><strong>Medad Studio</strong> · مِداد — مساحة أكاديمية أكثر هدوءاً وتنظيماً © <span id="year"></span></div>
       </main>
     </div>
   </div>
@@ -475,7 +539,7 @@
       render();
     });
 
-    $('#show-help').addEventListener('click', () => alert('مِداد واجهة تجريبية تعمل دون خادم. تُحفظ قائمة الواجبات في LocalStorage والملفات المسلّمة في IndexedDB داخل المتصفح الحالي فقط. لا تُرسل الملفات إلى المدرّس أو إلى الإنترنت.'));
+    $('#show-help').addEventListener('click', () => alert('Medad Studio — مِداد. مساحة لإدارة الواجبات الجامعية. تُحفظ قائمة الواجبات محلياً في LocalStorage والملفات المسلّمة في IndexedDB داخل المتصفح الحالي فقط. لا تُرسل الملفات إلى المدرّس أو إلى الإنترنت.'));
 
     async function init() {
       $('#today-date').textContent = new Date().toLocaleDateString('ar', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });

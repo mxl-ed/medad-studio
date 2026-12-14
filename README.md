@@ -1,78 +1,59 @@
-<p align="center">
-  <a href="https://mxl-ed.github.io/cleanlytics-data-studio/">
-    <img src="assets/medad-banner.svg" alt="Medad — Your academic work, in order" width="100%">
-  </a>
-</p>
+<p align="center"><a href="https://mxl-ed.github.io/medad-studio/"><img src="assets/medad-banner.svg" alt="Medad Studio — Make room for learning" width="100%"></a></p>
 
-<h1 align="center">مِداد | Medad</h1>
-<p align="center"><strong>Your academic work, in order.</strong><br>A focused workspace for organizing university assignments and managing submissions.</p>
-
-<p align="center">
-  <a href="https://mxl-ed.github.io/cleanlytics-data-studio/"><img alt="Open the live application" src="https://img.shields.io/badge/🚀_OPEN_THE_LIVE_APPLICATION-7667ED?style=for-the-badge&labelColor=171B38"></a>
-  <a href="https://github.com/mxl-ed/cleanlytics-data-studio"><img alt="View source on GitHub" src="https://img.shields.io/badge/VIEW_SOURCE-GitHub-242938?style=for-the-badge&logo=github"></a>
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> · <a href="#getting-started">Getting started</a> · <a href="#technology">Technology</a> · <a href="#privacy--limitations">Privacy</a>
-</p>
+<h1 align="center">Medad Studio | مِداد</h1>
+<p align="center"><strong>Make room for learning.</strong><br>A calmer, more considered workspace for university assignments and submissions.</p>
+<p align="center"><a href="https://mxl-ed.github.io/medad-studio/"><img alt="Open Medad Studio" src="https://img.shields.io/badge/✦_OPEN_MEDAD_STUDIO-7667ED?style=for-the-badge&labelColor=111321"></a> <a href="https://github.com/mxl-ed/medad-studio"><img alt="Source code" src="https://img.shields.io/badge/SOURCE_CODE-GitHub-242938?style=for-the-badge&logo=github"></a></p>
+<p align="center"><a href="#overview">Overview</a> · <a href="#capabilities">Capabilities</a> · <a href="#run-locally">Run locally</a> · <a href="#privacy--scope">Privacy</a></p>
 
 ---
 
 ## Overview
 
-Medad (مِداد) is a lightweight, Arabic-first university assignment organizer. It brings assignment tracking and file submissions into one browser-based workspace, helping students keep coursework and deadlines organized.
+**Medad Studio (مِداد)** is an Arabic-first academic workspace that helps students bring assignments, deadlines, and submitted files into one thoughtfully organized place. It is designed to feel quiet and focused: clear hierarchy, low-friction actions, and a responsive right-to-left interface.
 
-## Features
+## Capabilities
 
-- **Assignment dashboard** — view assignment and submission status at a glance.
-- **Assignment management** — add, review, search, filter, and sort assignments.
-- **Deadline tracking** — see due dates and identify upcoming or overdue work.
-- **File submissions** — attach completed work to an assignment.
-- **Submission management** — review saved submissions, download files, and remove submissions.
-- **Browser-based experience** — use the application without installing a backend or configuring API keys.
+- **A clear overview** — see total assignments, pending work, and completed submissions.
+- **Assignment organization** — add assignments, search titles and subjects, filter by subject, and sort by deadline or name.
+- **Deadline awareness** — understand what is due soon, overdue, or already submitted.
+- **File submissions** — attach completed work and include a student name and optional note.
+- **Submission details** — revisit file details, download the original file, or remove a submission.
+- **Arabic-first UI** — RTL layout retained across navigation, forms, assignment cards, and modals.
+- **No setup overhead** — static HTML, CSS, and JavaScript; no API keys or backend required.
 
-## Getting started
-
-### Use the live application
-
-**[🚀 Open Medad](https://mxl-ed.github.io/cleanlytics-data-studio/)**
-
-### Run locally
-
-No build step or package installation is required.
+## Run locally
 
 ```bash
-git clone https://github.com/mxl-ed/cleanlytics-data-studio.git
-cd cleanlytics-data-studio
+git clone https://github.com/mxl-ed/medad-studio.git
+cd medad-studio
 ```
 
-Open `index.html` in a modern browser, or serve the repository folder with a static local web server.
+Open `index.html` in a modern browser, or serve the folder with any static HTTP server. There is no build step or package installation.
 
 ## Technology
 
-| Area | Technology |
+| Layer | Implementation |
 |---|---|
-| Structure | HTML5 |
-| Styling | CSS3 |
+| Interface | HTML5 + custom CSS |
 | Application logic | Vanilla JavaScript |
-| Assignment data | Browser LocalStorage |
-| Uploaded files | IndexedDB |
-| Hosting | GitHub Pages |
+| Assignment metadata | Browser LocalStorage |
+| Submitted files | IndexedDB |
+| Deployment | GitHub Pages + GitHub Actions |
 
-## Privacy & limitations
+## Privacy & scope
 
-- Assignment information and submitted files are stored locally in the browser (LocalStorage and IndexedDB).
-- This static application does not send uploaded files to a university, instructor, or cloud server.
-- Data is not automatically synchronized across browsers or devices and is not shared with instructors.
-- Clearing browser site data may remove locally stored assignments and submissions. Keep separate backups of important work.
-- Medad is a student-side organizer; it does not currently provide accounts, a shared database, instructor access, or integration with an institutional submission system.
+- Assignment metadata and attached submissions remain in the current browser profile, using LocalStorage and IndexedDB.
+- This static app does not transmit files to instructors, a university server, or a cloud database.
+- Data is not synchronized across devices or shared with instructors.
+- Clearing browser site data can remove saved assignments and submissions. Keep independent backups of important work.
+- Medad Studio is a personal organizer, not an institutional submission portal. It currently has no accounts, shared database, instructor dashboard, or university integration.
 
 ## Deployment
 
-The project is a static website hosted on GitHub Pages.
+The application is deployed as a static GitHub Pages site.
 
-**[🌐 Launch the live Medad application →](https://mxl-ed.github.io/cleanlytics-data-studio/)**
+**[✦ Open Medad Studio](https://mxl-ed.github.io/medad-studio/)**
 
 ---
 
-<p align="center">Made to make academic work feel more organized.</p>
+<p align="center"><sub>Medad Studio · مِداد — Make room for learning.</sub></p>
