@@ -1,8 +1,8 @@
-<p align="center"><a href="https://mxl-ed.github.io/medad-studio/"><img src="assets/medad-banner.svg" alt="Medad Studio — Make room for learning" width="100%"></a></p>
+<p align="center"><a href="https://mxl-ed.github.io/medad-studio/?v=3461f14"><img src="assets/medad-banner.svg" alt="Medad Studio — Make room for learning" width="100%"></a></p>
 
 <h1 align="center">Medad Studio</h1>
 <p align="center"><strong>Make room for learning.</strong><br>A calm, focused workspace for university assignments, deadlines, and submissions.</p>
-<p align="center"><a href="https://mxl-ed.github.io/medad-studio/"><img alt="Open Medad Studio" src="https://img.shields.io/badge/✦_OPEN_MEDAD_STUDIO-7667ED?style=for-the-badge&labelColor=111321"></a></p>
+<p align="center"><a href="https://mxl-ed.github.io/medad-studio/?v=3461f14"><img alt="Open Medad Studio" src="https://img.shields.io/badge/✦_OPEN_MEDAD_STUDIO-7667ED?style=for-the-badge&labelColor=111321"></a></p>
 
 ## Overview
 Medad Studio is an English-language assignment organizer. Manage coursework, track deadlines, and keep submission files together in a simple, responsive workspace.
@@ -40,7 +40,7 @@ Open `index.html` in a modern browser, or serve the directory with any static HT
 - Medad Studio is a personal organizer, not an institutional submission portal.
 
 ## Live application
-**[Open Medad Studio](https://mxl-ed.github.io/medad-studio/)**
+**[Open Medad Studio](https://mxl-ed.github.io/medad-studio/?v=3461f14)**
 
 ---
 <p align="center"><sub>Medad Studio · Make room for learning.</sub></p>
